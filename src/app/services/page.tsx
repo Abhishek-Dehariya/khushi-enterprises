@@ -15,7 +15,7 @@ export default function ServicesPage() {
   return (
     <div className="flex flex-col bg-brand-black text-white">
       {/* 01 — Full Bleed Cinematic Header */}
-      <section className="relative isolate min-h-[60vh] lg:min-h-[70vh] flex flex-col justify-end overflow-hidden pt-36 pb-16 lg:pb-24">
+      <section data-theme-keep-night className="relative isolate min-h-screen flex flex-col justify-center overflow-hidden pt-32 pb-16 lg:pb-24">
         <VideoBackground poster="/images/services/solar-operation-maintenance.png" />
 
         <Container className="relative z-10 max-w-[94rem]">
@@ -23,15 +23,15 @@ export default function ServicesPage() {
             ENGINEERING CAPABILITIES
           </p>
 
-          <h1 className="font-display text-[min(10vw,clamp(2.5rem,2rem+5vw,6rem))] font-extrabold uppercase tracking-tight text-white leading-[0.94] max-w-5xl">
+          <h1 className="site-hero-title max-w-5xl">
             SOLAR O&amp;M, <br />
             ASSET MANAGEMENT <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-solar-400 via-solar-500 to-amber-200">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-navy-100 to-solar-400">
               &amp; INDUSTRIAL EXECUTION.
             </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-lg sm:text-xl text-navy-200 font-normal leading-relaxed">
+          <p className="site-hero-copy max-w-2xl">
             Seven unified engineering disciplines delivered across industrial and commercial facilities throughout Central India.
           </p>
         </Container>

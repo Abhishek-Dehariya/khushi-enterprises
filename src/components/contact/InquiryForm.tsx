@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { mailtoHref } from "@/lib/utils";
 import { siteConfig } from "@/data/site";
-import { serviceGroups } from "@/data/services";
 
 type FieldName =
   | "name"
@@ -39,9 +37,24 @@ const fieldOrder: FieldName[] = [
 ];
 
 const serviceOptions = [
-  ...serviceGroups.map((service) => service.title),
-  "Other requirement",
+  "Solar O and M",
+  "AMC Renewal",
+  "Plant Maintenance",
+  "General Inquiry",
 ];
+
+const googleFormAction =
+  "https://docs.google.com/forms/d/e/1FAIpQLSf1qvg_am2ZNgYk1cB1hXWZNRyklqLBlAdKKGisDQUAQP8bZA/formResponse";
+const googleFormTarget = "khushi-google-form-response";
+const googleEntryIds: Record<FieldName, string> = {
+  name: "663719820",
+  company: "1812503552",
+  phone: "1484382323",
+  email: "1159564560",
+  service: "312887988",
+  location: "1848860197",
+  message: "766485941",
+};
 
 function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
@@ -93,15 +106,14 @@ const errorClasses = "mt-2 text-micro font-medium text-solar-700";
 /**
  * Enquiry form.
  *
- * There is no backend on this site, so the form validates the details and then
- * hands them to the visitor's email application, addressed to the company inbox.
- * Nothing is stored or sent anywhere else, and no success message appears before
- * the visitor has actually sent the message.
+ * Validate enquiries locally and submit the answers to the company's Google Form.
  */
 export function InquiryForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [prepared, setPrepared] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const googleFormRef = useRef<HTMLFormElement>(null);
 
   function updateField(field: FieldName, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -111,46 +123,29 @@ export function InquiryForm() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (sending || submitted) return;
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
 
     const firstInvalidField = fieldOrder.find((field) => nextErrors[field]);
 
     if (firstInvalidField) {
-      setPrepared(false);
       document.getElementById(firstInvalidField)?.focus();
       return;
     }
 
-    const body = [
-      "New project enquiry from the Khushi Enterprises website",
-      "",
-      `Name: ${values.name.trim()}`,
-      `Company: ${values.company.trim() || "-"}`,
-      `Phone: ${values.phone.trim()}`,
-      `Email: ${values.email.trim() || "-"}`,
-      `Service required: ${values.service}`,
-      `Project location: ${values.location.trim() || "-"}`,
-      "",
-      "Requirement:",
-      values.message.trim(),
-    ].join("\n");
-
-    window.location.href = mailtoHref(
-      siteConfig.contact.email,
-      `Project enquiry — ${values.name.trim()}`,
-      body,
-    );
-
-    setPrepared(true);
+    setSending(true);
+    googleFormRef.current?.requestSubmit();
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="border border-ink-200 bg-white p-6 shadow-[var(--shadow-panel)] sm:p-8 lg:p-9"
-    >
+    <>
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="border border-ink-200 bg-white p-6 shadow-[var(--shadow-panel)] sm:p-8 lg:p-9"
+      >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClasses}>
@@ -311,25 +306,52 @@ export function InquiryForm() {
         <p className="text-micro text-ink-500">
           Fields marked <span aria-hidden="true">*</span> are required.
         </p>
-        <Button type="submit" size="lg">
-          Send Enquiry
+        <Button type="submit" size="lg" disabled={sending || submitted}>
+          {sending ? "Sending…" : submitted ? "Enquiry sent" : "Send Enquiry"}
         </Button>
       </div>
 
       <div aria-live="polite" className="mt-5">
-        {prepared ? (
+        {submitted ? (
           <p className="border-l-2 border-leaf-500 bg-leaf-50 px-4 py-3 text-detail text-ink-700">
-            Your email application should now be open with the enquiry details
-            filled in. Please send that message to reach us at{" "}
-            <span className="font-medium">{siteConfig.contact.email}</span>. If
-            nothing opened, email us directly or call{" "}
-            <span className="font-medium">
-              {siteConfig.contact.phoneDisplay}
-            </span>
-            .
+            Thank you. Your enquiry has been submitted to Khushi Enterprises.
+            For a quicker response, call{" "}
+            <span className="font-medium">{siteConfig.contact.phoneDisplay}</span>.
           </p>
         ) : null}
       </div>
-    </form>
+      </form>
+      <form
+        ref={googleFormRef}
+        action={googleFormAction}
+        method="POST"
+        target={googleFormTarget}
+        hidden
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        {fieldOrder.map((field) => (
+          <input
+            key={field}
+            name={`entry.${googleEntryIds[field]}`}
+            value={values[field]}
+            readOnly
+          />
+        ))}
+      </form>
+      <iframe
+        title="Google Form submission response"
+        name={googleFormTarget}
+        className="hidden"
+        tabIndex={-1}
+        aria-hidden="true"
+        onLoad={() => {
+          if (sending) {
+            setSending(false);
+            setSubmitted(true);
+          }
+        }}
+      />
+    </>
   );
 }

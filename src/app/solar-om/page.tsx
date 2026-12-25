@@ -37,7 +37,7 @@ export default function SolarOmPage() {
   return (
     <div className="flex flex-col bg-brand-black text-white">
       {/* 01 — FULL-SCREEN CINEMATIC HERO */}
-      <section className="relative isolate min-h-[85vh] lg:min-h-screen flex flex-col justify-end overflow-hidden pt-36 pb-16 lg:pb-24">
+      <section data-theme-keep-night className="relative isolate min-h-screen flex flex-col justify-center overflow-hidden pt-32 pb-16 lg:pb-24">
         <VideoBackground poster={omImages.fieldInspection.src} />
 
         <Container className="relative z-10 max-w-[94rem]">
@@ -46,15 +46,15 @@ export default function SolarOmPage() {
             <span>PRIMARY BUSINESS IDENTITY</span>
           </div>
 
-          <h1 className="font-display text-[min(10vw,clamp(2.75rem,2rem+5.5vw,6.5rem))] font-extrabold uppercase tracking-tight text-white leading-[0.92] max-w-5xl">
+          <h1 className="site-hero-title max-w-5xl">
             PERFORMANCE <br />
             DOESN&apos;T STOP <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-solar-400 via-solar-500 to-amber-200">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-navy-100 to-solar-400">
               AFTER COMMISSIONING.
             </span>
           </h1>
 
-          <p className="mt-8 max-w-2xl text-lg sm:text-xl text-navy-200 font-normal leading-relaxed">
+          <p className="site-hero-copy max-w-2xl">
             {omPage.description}
           </p>
 

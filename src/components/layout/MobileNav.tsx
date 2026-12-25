@@ -7,6 +7,7 @@ import { navItems, siteConfig } from "@/data/site";
 import { cn, mailtoHref, telHref } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight, Close, Mail, Menu, Phone } from "@/components/ui/Icons";
+import { solarAssetWhatsAppHref } from "@/lib/contact";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -103,7 +104,7 @@ export function MobileNav() {
           {/* Footer info in drawer */}
           <div className="p-6 border-t border-white/10 space-y-4 bg-white/[0.02]">
             <Button
-              href="/contact"
+              href={solarAssetWhatsAppHref}
               size="lg"
               className="w-full"
               onClick={() => setOpen(false)}

@@ -2,10 +2,11 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRight, ChevronDown } from "@/components/ui/Icons";
 import { VideoBackground } from "@/components/ui/VideoBackground";
+import { solarAssetWhatsAppHref } from "@/lib/contact";
 
 export function Hero() {
   return (
-    <section className="relative isolate min-h-screen flex flex-col justify-between overflow-hidden bg-brand-black text-white pt-32 pb-12 sm:pb-16 lg:pt-36">
+    <section data-theme-keep-night className="relative isolate min-h-screen flex flex-col justify-between overflow-hidden bg-brand-black text-white pt-32 pb-12 sm:pb-16 lg:pt-36">
       {/* 01 — Full Viewport Cinematic Video Background */}
       <VideoBackground poster="/images/hero/hero-solar-field.png" />
 
@@ -19,7 +20,7 @@ export function Hero() {
           </div>
 
           {/* Monumental Headline */}
-          <h1 className="font-display text-[min(10vw,clamp(2.75rem,2rem+5.5vw,6.5rem))] font-extrabold uppercase tracking-tight text-white leading-[0.92] [text-shadow:0_2px_30px_rgba(5,8,12,0.65)]">
+          <h1 className="site-hero-title max-w-4xl [text-shadow:0_2px_30px_rgba(5,8,12,0.65)]">
             KEEPING <br />
             SOLAR ASSETS <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-navy-100 to-solar-400">
@@ -28,13 +29,13 @@ export function Hero() {
           </h1>
 
           {/* Supporting Statement */}
-          <p className="mt-8 max-w-2xl text-lg sm:text-xl lg:text-2xl text-navy-100 font-normal leading-relaxed [text-shadow:0_1px_16px_rgba(5,8,12,0.75)]">
+          <p className="site-hero-copy max-w-2xl [text-shadow:0_1px_16px_rgba(5,8,12,0.75)]">
             Solar O&amp;M and Asset Management focused on reliable operations, performance monitoring and long-term asset value.
           </p>
 
           {/* Action Triggers */}
           <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <Button href="/contact" size="lg">
+            <Button href={solarAssetWhatsAppHref} size="lg">
               <span>Discuss Your Solar Asset</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
             </Button>

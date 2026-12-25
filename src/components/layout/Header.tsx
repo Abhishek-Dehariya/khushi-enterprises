@@ -5,6 +5,8 @@ import { DesktopNav } from "./DesktopNav";
 import { HeaderShell } from "./HeaderShell";
 import { MobileNav } from "./MobileNav";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
+import { solarAssetWhatsAppHref } from "@/lib/contact";
 
 export function Header() {
   return (
@@ -20,8 +22,13 @@ export function Header() {
         </div>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <ThemeToggle />
           <div className="hidden sm:block">
-            <Button href="/contact" size="md" className="whitespace-nowrap">
+            <Button
+              href={solarAssetWhatsAppHref}
+              size="md"
+              className="whitespace-nowrap"
+            >
               <span>Discuss Your Solar Asset</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
             </Button>

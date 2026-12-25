@@ -1,5 +1,5 @@
 const VIDEO_SRC =
-  "/images/gallery/video/vidssave.com%20Solar%20panels%20and%20solar%20power%20fields%20drone%20video%208k%20480P.mp4";
+  "/videos/solar-plant.mp4";
 
 /**
  * Local solar-plant video background layer (Server Component — no client JS).
