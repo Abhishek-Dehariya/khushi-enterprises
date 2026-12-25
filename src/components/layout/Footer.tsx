@@ -5,12 +5,13 @@ import { ArrowRight, Mail, MapPin, Phone } from "@/components/ui/Icons";
 import { siteConfig } from "@/data/site";
 import { mailtoHref, telHref } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { solarAssetWhatsAppHref } from "@/lib/contact";
 
 export function Footer() {
   const { contact } = siteConfig;
 
   return (
-    <footer className="relative bg-brand-black text-navy-200 border-t border-white/10 overflow-hidden">
+    <footer data-theme-keep-night className="relative bg-brand-black text-navy-200 border-t border-white/10 overflow-hidden">
       {/* Massive Editorial CTA Header */}
       <div className="relative border-b border-white/10 py-20 lg:py-32 overflow-hidden">
         <div
@@ -40,7 +41,7 @@ export function Footer() {
           </p>
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button href="/contact" size="lg" className="w-full sm:w-auto">
+            <Button href={solarAssetWhatsAppHref} size="lg" className="w-full sm:w-auto">
               <span>Discuss Your Solar Asset</span>
               <ArrowRight className="h-4 w-4" />
             </Button>

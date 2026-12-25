@@ -31,6 +31,7 @@ export function HeaderShell({
 
   return (
     <header
+      data-theme-keep-night
       data-scrolled={scrolled ? "" : undefined}
       className={cn(
         "group/header fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",

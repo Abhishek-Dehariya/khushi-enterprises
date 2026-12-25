@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { assetFocusAreas, assetLifecycle, omImages } from "@/data/om";
 import { imageSizes } from "@/lib/utils";
+import { solarAssetWhatsAppHref } from "@/lib/contact";
 
 /**
  * Asset management — the subsection that explains why the engagement is wider
@@ -97,7 +98,7 @@ export function AssetManagement() {
               Explore Solar O&M &amp; Asset Management
               <ArrowRight className="h-4 w-4" />
             </Button>
-            <Button href="/contact" variant="outline">
+            <Button href={solarAssetWhatsAppHref} variant="outline">
               Discuss Your Solar Asset
             </Button>
           </div>

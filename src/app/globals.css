@@ -72,24 +72,24 @@
   --text-micro--line-height: 1.4;
   --text-micro--letter-spacing: 0.12em;
 
-  /* Color System — Pure Inky Blacks, Clean Off-Whites, Precision Solar Accent */
-  --color-brand-black: #05080c;
-  --color-brand-surface: #0a0f16;
-  --color-brand-card: #0f1622;
-  --color-brand-border: rgba(255, 255, 255, 0.1);
-  --color-brand-border-bright: rgba(255, 255, 255, 0.25);
+  /* Color System — Deep solar blue, vivid slate, and the existing orange accent */
+  --color-brand-black: #0b1624;
+  --color-brand-surface: #102338;
+  --color-brand-card: #17324b;
+  --color-brand-border: rgba(205, 225, 240, 0.16);
+  --color-brand-border-bright: rgba(205, 225, 240, 0.34);
   
-  --color-navy-950: #05080c;
-  --color-navy-900: #0a0f16;
-  --color-navy-850: #0f1724;
-  --color-navy-800: #152032;
-  --color-navy-700: #1e2e47;
-  --color-navy-600: #2f4b6c;
-  --color-navy-500: #47658a;
-  --color-navy-400: #6f88a6;
-  --color-navy-300: #8ea0b8;
-  --color-navy-200: #b5c4d6;
-  --color-navy-100: #e2eaf4;
+  --color-navy-950: #0b1624;
+  --color-navy-900: #102338;
+  --color-navy-850: #17324b;
+  --color-navy-800: #204461;
+  --color-navy-700: #2c5a7d;
+  --color-navy-600: #39749c;
+  --color-navy-500: #548eb3;
+  --color-navy-400: #78a8c6;
+  --color-navy-300: #a0c1d5;
+  --color-navy-200: #c5dbe7;
+  --color-navy-100: #e5f0f5;
 
   --color-solar-700: #a85008;
   --color-solar-600: #e05800;
@@ -97,25 +97,25 @@
   --color-solar-400: #ff852e;
   --color-solar-300: #ffa864;
 
-  --color-leaf-600: #059669;
-  --color-leaf-500: #10b981;
-  --color-leaf-400: #34d399;
-  --color-leaf-50: #ecfdf5;
+  --color-leaf-600: #087f68;
+  --color-leaf-500: #159b7e;
+  --color-leaf-400: #42b99b;
+  --color-leaf-50: #edf7f3;
 
-  --color-ink-900: #090d13;
-  --color-ink-800: #1e293b;
-  --color-ink-700: #2d3748;
-  --color-ink-600: #475569;
-  --color-ink-500: #64748b;
-  --color-ink-400: #8896a8;
-  --color-ink-300: #cbd5e1;
-  --color-ink-200: #e2e8f0;
-  --color-ink-100: #f1f5f9;
-  --color-ink-50: #f8fafc;
+  --color-ink-900: #162636;
+  --color-ink-800: #263d50;
+  --color-ink-700: #3a5264;
+  --color-ink-600: #526a7b;
+  --color-ink-500: #6c8291;
+  --color-ink-400: #8da0ac;
+  --color-ink-300: #c0cdd5;
+  --color-ink-200: #dbe4e9;
+  --color-ink-100: #edf2f5;
+  --color-ink-50: #f7f9fa;
 
   /* Elevation on light surfaces, plus the plate shadow used over photography. */
-  --shadow-panel: 0 24px 60px -32px rgba(9, 13, 19, 0.35);
-  --shadow-panel-hover: 0 30px 70px -28px rgba(9, 13, 19, 0.45);
+  --shadow-panel: 0 24px 60px -32px rgba(18, 41, 61, 0.24);
+  --shadow-panel-hover: 0 30px 70px -28px rgba(18, 41, 61, 0.34);
   --shadow-plate: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
 
   /* Motion */
@@ -129,20 +129,39 @@
   --spacing-head: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
 }
 
+html[data-theme="day"] {
+  color-scheme: light;
+  --color-brand-black: #f6f9fb;
+  --color-brand-surface: #e9f1f6;
+  --color-brand-card: #ffffff;
+  --color-brand-border: rgba(22, 54, 78, 0.14);
+  --color-brand-border-bright: rgba(22, 54, 78, 0.3);
+  --color-ink-900: #152a3a;
+  --color-ink-800: #284254;
+  --color-ink-700: #3e5b6d;
+  --color-ink-600: #587487;
+  --color-ink-500: #708a9c;
+  --color-ink-400: #91a7b5;
+  --color-ink-300: #b9cbd5;
+  --color-ink-200: #d4e1e8;
+  --color-ink-100: #eaf1f5;
+  --color-ink-50: #f7fafb;
+}
+
 @layer base {
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
-    background-color: #05080c;
-    color: #e2eaf4;
+    background-color: #0b1624;
+    color: #e5f0f5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: clip;
-    background-color: #05080c;
-    color: #cbd5e1;
+    background-color: #0b1624;
+    color: #c5dbe7;
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
@@ -161,6 +180,96 @@
   }
 }
 
+@utility site-hero-title {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: min(10vw, clamp(2.75rem, 2rem + 5.5vw, 6.5rem));
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+@utility site-hero-copy {
+  margin-top: 2rem;
+  max-width: 42rem;
+  color: var(--color-navy-100);
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+html[data-theme="day"] body {
+  background-color: #f6f9fb;
+  color: #263d50;
+}
+
+html[data-theme="day"] {
+  background-color: #f6f9fb;
+  color: #263d50;
+}
+
+html[data-theme="day"] [class*="bg-brand-black"],
+html[data-theme="day"] [class*="bg-brand-surface"],
+html[data-theme="day"] [class*="bg-brand-card"] {
+  color: #162f43;
+  border-color: rgba(22, 54, 78, 0.16);
+}
+
+html[data-theme="day"] [class*="bg-brand-black"] .text-white,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-white,
+html[data-theme="day"] [class*="bg-brand-card"] .text-white,
+html[data-theme="day"] [class*="bg-brand-black"].text-white,
+html[data-theme="day"] [class*="bg-brand-surface"].text-white {
+  color: #162f43;
+}
+
+html[data-theme="day"] [class*="bg-brand-black"] .text-navy-100,
+html[data-theme="day"] [class*="bg-brand-black"] .text-navy-200,
+html[data-theme="day"] [class*="bg-brand-black"] .text-navy-300,
+html[data-theme="day"] [class*="bg-brand-black"] .text-navy-400,
+html[data-theme="day"] [class*="bg-brand-black"] .text-navy-500,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-navy-100,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-navy-200,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-navy-300,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-navy-400,
+html[data-theme="day"] [class*="bg-brand-surface"] .text-navy-500 {
+  color: #426176;
+}
+
+html[data-theme="day"] [data-theme-keep-night] {
+  --color-brand-black: #0b1624;
+  --color-brand-surface: #102338;
+  --color-brand-card: #17324b;
+  color: #ffffff;
+}
+
+html[data-theme="day"] [data-theme-keep-night] .text-white,
+html[data-theme="day"] [data-theme-keep-night].text-white {
+  color: #ffffff;
+}
+
+html[data-theme="day"] [data-theme-keep-night] .text-navy-100 {
+  color: #e5f0f5;
+}
+
+html[data-theme="day"] [data-theme-keep-night] .text-navy-200 {
+  color: #c5dbe7;
+}
+
+html[data-theme="day"] [data-theme-keep-night] .text-navy-300 {
+  color: #a0c1d5;
+}
+
+html[data-theme="day"] [data-theme-keep-night] .text-navy-400 {
+  color: #78a8c6;
+}
+
+html[data-theme="day"] header .text-white {
+  color: #162f43;
+}
+
 /* Utilities */
 @utility blueprint-grid {
   background-image:
@@ -171,22 +280,22 @@
 
 @utility blueprint-grid-light {
   background-image:
-    linear-gradient(to right, rgba(9, 13, 19, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 13, 19, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 33, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 33, 42, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 @utility glass-panel {
-  background: rgba(10, 15, 22, 0.75);
+  background: color-mix(in srgb, var(--color-brand-surface) 82%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-brand-border);
 }
 
 @utility glass-panel-hover {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   &:hover {
-    background: rgba(15, 22, 34, 0.9);
+    background: color-mix(in srgb, var(--color-brand-card) 94%, transparent);
     border-color: rgba(255, 107, 0, 0.4);
     transform: translateY(-2px);
   }

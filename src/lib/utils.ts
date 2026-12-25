@@ -22,6 +22,13 @@ export function mailtoHref(email: string, subject?: string, body?: string) {
   return `mailto:${email}${query ? `?${query}` : ""}`;
 }
 
+/** Opens a WhatsApp chat using an international phone number. */
+export function whatsappHref(phone: string, message?: string) {
+  const number = phone.replace(/\D/g, "");
+  const query = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/${number}${query}`;
+}
+
 /** Google Maps link for a plain-text address or place description. */
 export function directionsHref(query: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;

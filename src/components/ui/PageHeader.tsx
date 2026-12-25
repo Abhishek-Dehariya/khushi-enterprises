@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { VideoBackground } from "@/components/ui/VideoBackground";
 import { Eyebrow } from "@/components/ui/SectionHeading";
@@ -9,44 +8,27 @@ export function PageHeader({
   description,
   children,
   backgroundImage = "/images/hero/hero-solar-field.png",
-  breadcrumbLabel,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   children?: React.ReactNode;
   backgroundImage?: string;
-  breadcrumbLabel?: string;
 }) {
   return (
-    <header className="relative isolate min-h-[60vh] lg:min-h-[70vh] flex flex-col justify-end overflow-hidden bg-brand-black text-white pt-32 pb-16 lg:pb-24">
+    <header data-theme-keep-night className="relative isolate min-h-screen flex flex-col justify-center overflow-hidden bg-brand-black text-white pt-32 pb-16 lg:pb-24">
       {/* Cinematic Local Video Background (poster = per-page fallback image) */}
       <VideoBackground poster={backgroundImage} />
 
       <Container className="relative z-10 max-w-[90rem]">
-        {/* Minimal Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-xs font-mono text-navy-300 uppercase tracking-widest">
-            <li>
-              <Link href="/" className="hover:text-solar-400 transition-colors">
-                Index
-              </Link>
-            </li>
-            <li className="text-white/30">/</li>
-            <li className="text-white" aria-current="page">
-              {breadcrumbLabel ?? title}
-            </li>
-          </ol>
-        </nav>
-
         {eyebrow && <Eyebrow className="mb-6">{eyebrow}</Eyebrow>}
 
-        <h1 className="font-display text-[min(10vw,clamp(2.5rem,2rem+4.5vw,5.5rem))] font-extrabold uppercase tracking-tight text-white leading-[0.95] max-w-5xl [text-shadow:0_2px_30px_rgba(5,8,12,0.65)]">
+        <h1 className="site-hero-title max-w-5xl [text-shadow:0_2px_30px_rgba(5,8,12,0.65)]">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-8 max-w-2xl text-lg sm:text-xl text-navy-100 leading-relaxed font-normal [text-shadow:0_1px_16px_rgba(5,8,12,0.75)]">
+          <p className="site-hero-copy max-w-2xl [text-shadow:0_1px_16px_rgba(5,8,12,0.75)]">
             {description}
           </p>
         )}
